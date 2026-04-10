@@ -46,8 +46,8 @@ public class MouseListener {
     }
 
     public static void mouseScrollCallback(long window, double xOffset, double yOffset) {
-        get().xPos += xOffset;
-        get().yPos += yOffset;
+        get().scrollX = xOffset;
+        get().scrollY = yOffset;
     }
 
     public static void endFrame() {
@@ -63,10 +63,10 @@ public class MouseListener {
     public static float getY(){
         return (float)get().yPos;
     }
-    public static float detDx(){
+    public static float getDx(){
         return (float) (get().xPos - get().lastX);
     }
-    public static float detDy(){
+    public static float getDy(){
         return (float) (get().yPos - get().lastY);
     }
     public static float getScrollX(){
