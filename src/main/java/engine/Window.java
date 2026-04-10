@@ -4,6 +4,8 @@ import org.lwjgl.Version;
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.GL;
 
+
+import static org.lwjgl.glfw.Callbacks.glfwFreeCallbacks;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11C.*;
 import static org.lwjgl.system.MemoryUtil.NULL;
@@ -35,6 +37,14 @@ public class Window {
 
                 init();
                 loop();
+
+                // free the memory
+                glfwFreeCallbacks(glfwWindow);
+                glfwDestroyWindow(glfwWindow);
+
+                // terminate GLFW
+                glfwTerminate();
+                glfwSetErrorCallback(null).free();
     }
 
     public void init() {
@@ -45,6 +55,11 @@ public class Window {
         if(!glfwInit()){
             throw new IllegalStateException("Unable to initialize GLFW");
         }
+
+        glfwSetCursorPosCallback(glfwWindow, MouseListener::mousePosCallback);
+        glfwSetMouseButtonCallback(glfwWindow, MouseListener::mouseButtonCallback);
+        glfwSetScrollCallback(glfwWindow, MouseListener::mouseScrollCallback);
+
         // config
         glfwDefaultWindowHints();
         glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE );
